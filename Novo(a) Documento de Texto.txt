@@ -1,0 +1,53 @@
+const int ledPin = 13;     
+const int buzzerPin = 3;
+const int buttonPin = 2;   
+ 
+// Define o número de pessoas e a porcentagem a ser escolhida
+const int totalpessoas = 200;
+const int porcentagem = 20;
+const int metaporcentagem = totalpessoas * porcentagem / 100;
+ 
+int contadorescolhidos = 0;  // Contador de pessoas escolhidas
+ 
+void setup() {
+  pinMode(ledPin, OUTPUT);      // Define o pino do LED como saída
+  pinMode(buzzerPin, OUTPUT);   // Define o pino do buzzer como saída
+  pinMode(buttonPin, INPUT);   // Define o pino do botão como entrada
+  Serial.begin(9600);
+ 
+  // Inicia o gerador de números aleatórios
+  randomSeed(analogRead(0));
+}
+ 
+void loop() {
+  // Verifica se o botão foi pressionado
+  if (digitalRead(buttonPin) == HIGH) {
+    // Gera um número aleatório entre 0 e 99
+    int randomNumber = random(100);
+    Serial.println(randomNumber);
+ 
+    // Verifica se o número gerado está dentro da porcentagem alvo
+    if (randomNumber < porcentagem && contadorescolhidos < metaporcentagem) {
+      contadorescolhidos++;  // Incrementa o contador de pessoas escolhidas
+ 		
+      // Liga o LED e o buzzer
+      digitalWrite(ledPin, HIGH);
+      tone(buzzerPin, 500);
+ 
+      // Espera por 1 segundos
+      delay(1000);
+ 
+      // Desliga o LED e o buzzer
+      digitalWrite(ledPin, LOW);
+      noTone(buzzerPin);
+      Serial.println(buttonPin);
+      Serial.println(randomNumber);
+    }
+    
+    
+    // Aguarda até que o botão seja solto para evitar repetição imediata
+    while (digitalRead(buttonPin) == HIGH) {
+      // Nada acontece aqui, apenas espera que o botão seja solto
+    }
+  }
+}
